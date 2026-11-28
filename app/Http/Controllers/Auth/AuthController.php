@@ -39,8 +39,7 @@ class AuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        // TODO: arahkan ke Isi Profile setelah halamannya dibuat
-        return redirect()->route('home');
+        return redirect()->route('onboarding');
     }
 
     public function logout(Request $request): RedirectResponse

@@ -1,4 +1,3 @@
-import '../fonts';
 import AuthHeader from '../Components/Auth/AuthHeader';
 import { useAuthText } from '../hooks/useAuthText';
 import MobileShell from './MobileShell';

@@ -13,19 +13,24 @@
     --color-ink: #1c2520;
     --color-content: #1c2520;
     --color-brand: #298854;
+    --color-desk: #d8d1c0;
+    --color-canvas: #faf5e6;
+    --color-lavender: #8fa8e8;
+    --color-mint: #49b685;
+    --color-butter: #fde5a8;
     --color-cream: #ead9c2;
     --color-paper: #f1efe1;
     --color-sun: #ffc928;
     --color-sky: #1767a4;
     --color-muted: #6f6a5f;
     --color-disabled: #c6c5be;
-    --color-desk: #d8d1c0;
 
     --shadow-pop: 0 4px 0 0 #1c2520;
 }
 
 /* Warna mode gelap masih usulan, belum ada desainnya di Figma */
 .dark {
+    --color-canvas: #1b201d;
     --color-content: #f1efe1;
     --color-brand: #123d27;
     --color-cream: #2a302c;
