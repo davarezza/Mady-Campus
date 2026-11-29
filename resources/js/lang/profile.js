@@ -1,7 +1,7 @@
 export const profileText = {
     en: {
         title: 'Profile', semester: (n) => `Semester ${n >= 8 ? '8+' : n}`,
-        edit: 'Edit Profile', editSoon: 'Editing is coming in the next step.', matches: 'Matches',
+        edit: 'Edit Profile', saved: 'Profile saved.', matches: 'Matches',
         streak: (n) => `${n} day streak`, longest: (n) => `Longest ${n} ${n === 1 ? 'day' : 'days'}`,
         weekdays: ['M', 'T', 'W', 'T', 'F', 'S', 'S'], studied: 'studied', notStudied: 'not studied',
         calendar: 'Google Calendar', calendarNote: 'Read-only free/busy · Event titles stay private',
@@ -22,7 +22,7 @@ export const profileText = {
     },
     id: {
         title: 'Profil', semester: (n) => `Semester ${n >= 8 ? '8+' : n}`,
-        edit: 'Edit Profil', editSoon: 'Edit profil dikerjakan di tahap berikutnya.', matches: 'Match',
+        edit: 'Edit Profil', saved: 'Profil tersimpan.', matches: 'Match',
         streak: (n) => `Streak ${n} hari`, longest: (n) => `Terpanjang ${n} hari`,
         weekdays: ['S', 'S', 'R', 'K', 'J', 'S', 'M'], studied: 'belajar', notStudied: 'belum belajar',
         calendar: 'Google Calendar', calendarNote: 'Hanya baca waktu kosong/sibuk · Judul acara tetap privat',

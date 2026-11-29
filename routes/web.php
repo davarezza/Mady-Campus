@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MatchController;
 use App\Http\Controllers\NearbyController;
+use App\Http\Controllers\Profile\EditProfileController;
 use App\Http\Controllers\Profile\FeedbackController;
 use App\Http\Controllers\Profile\ProfileViewController;
 use App\Http\Controllers\Profile\SettingsController;
@@ -41,6 +42,11 @@ Route::middleware('auth')->group(function () {
         });
 
         Route::get('/profile', ProfileViewController::class)->name('profile');
+        Route::controller(EditProfileController::class)->group(function () {
+            Route::get('/profile/edit', 'edit')->name('profile.edit');
+            Route::put('/profile', 'update')->middleware('throttle:10,1')->name('profile.update');
+            Route::get('/profile/username-check', 'checkUsername')->middleware('throttle:30,1')->name('profile.username');
+        });
         Route::patch('/profile/settings', SettingsController::class)->middleware('throttle:30,1')->name('profile.settings');
         Route::post('/feedback', FeedbackController::class)->middleware('throttle:5,1')->name('feedback.store');
 

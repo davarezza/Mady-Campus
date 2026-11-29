@@ -1,8 +1,7 @@
+import { Link } from '@inertiajs/react';
 import { Pencil } from 'lucide-react';
-import { useState } from 'react';
 
-export default function ProfileHeader({ t, profile, matchCount }) {
-    const [showEditNote, setShowEditNote] = useState(false);
+export default function ProfileHeader({ t, profile, matchCount, justSaved }) {
     const summary = [profile.major, profile.semester && t.semester(profile.semester), profile.mbti].filter(Boolean).join(' · ');
 
     return (
@@ -23,10 +22,10 @@ export default function ProfileHeader({ t, profile, matchCount }) {
                     ))}
                 </ul>
 
-                <button type="button" onClick={() => setShowEditNote(true)} className="mt-3 inline-flex items-center gap-2 rounded-full border-2 border-ink bg-white px-4 py-2 text-sm font-bold text-[#1c2520]">
+                <Link href="/profile/edit" className="mt-3 inline-flex items-center gap-2 rounded-full border-2 border-ink bg-white px-4 py-2 text-sm font-bold text-[#1c2520]">
                     <Pencil aria-hidden="true" className="size-4" /> {t.edit}
-                </button>
-                {showEditNote && <p role="status" className="mt-2 text-xs text-muted">{t.editSoon}</p>}
+                </Link>
+                {justSaved && <p role="status" className="mt-2 text-xs font-bold">✓ {t.saved}</p>}
 
                 <div className="mt-4 rounded-2xl border-2 border-ink bg-white py-2 text-center text-[#1c2520]">
                     <p className="font-display text-2xl">{matchCount}</p>

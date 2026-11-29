@@ -2,9 +2,11 @@ import { router } from '@inertiajs/react';
 import { useState } from 'react';
 import Switch from '../Components/UI/Switch';
 
+/** MODE DEVELOPER (hanya uji coba). Sengaja satu file dan berbahasa Indonesia saja. */
 
 const NOTCH_ID = 'dev-notch';
 
+// mensimulasikan layar ber-notch; berlaku sampai halaman dimuat ulang
 function setNotch(enabled) {
     document.getElementById(NOTCH_ID)?.remove();
     if (!enabled) return;
@@ -48,6 +50,7 @@ export default function DevPanel({ devTools }) {
 
             <div className="rounded-3xl border-2 border-dashed border-ink p-4">
                 <h2 className="font-bold">Developer · Moderasi</h2>
+                {/* penanda tempat: sistem penalti Warning Words belum dibuat */}
                 <p className="text-xs text-muted">Belum aktif. Sistem penalti Warning Words belum dibuat.</p>
                 <button type="button" disabled className={`mt-3 ${buttonClass}`}>Reset penalti moderasi</button>
             </div>
@@ -62,6 +65,7 @@ export default function DevPanel({ devTools }) {
                     <button type="button" disabled={busy} onClick={() => router.post('/dev/checkin', {}, options)} className={buttonClass}>Tandai belajar hari ini</button>
                     <button type="button" disabled={busy} onClick={resetStreaks} className={buttonClass}>Reset streak tiruan</button>
                 </div>
+                <button type="button" disabled={busy} onClick={() => router.delete('/dev/username-lock', options)} className={`mt-2 ${buttonClass}`}>Buka kunci ganti username</button>
                 <p className="mt-2 text-xs text-muted">Ganti hari saja tidak menambah streak. Tandai belajar di tiap hari yang mau dihitung.</p>
             </div>
         </section>

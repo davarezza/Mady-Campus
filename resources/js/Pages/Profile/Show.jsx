@@ -10,17 +10,20 @@ import { useText } from '../../hooks/useText';
 import { profileText } from '../../lang/profile';
 import AppLayout from '../../Layouts/AppLayout';
 
+// MODE DEVELOPER: dimuat lewat glob, jadi folder js/dev boleh dihapus tanpa mengedit file ini.
 const DevPanel = Object.values(import.meta.glob('../../dev/DevPanel.jsx', { eager: true }))[0]?.default;
 
-export default function Show({ profile, matchCount, streak, roomStreaks, calendarConnected, settings }) {
+export default function Show({ profile, matchCount, streak, roomStreaks, calendarConnected, settings, justSaved }) {
     const { t, locale, setLocale } = useText(profileText);
+    // hanya terisi kalau mode developer dinyalakan di server
     const { devTools } = usePage().props;
 
     return (
+        // satu kartu induk: header profil dan semua item berada di dalamnya
         <div className="overflow-hidden rounded-3xl border-2 border-ink">
             <Head title={t.title} />
 
-            <ProfileHeader t={t} profile={profile} matchCount={matchCount} />
+            <ProfileHeader t={t} profile={profile} matchCount={matchCount} justSaved={justSaved} />
 
             <div className="space-y-3 px-3 pt-3 pb-3">
                 <StreakCard t={t} streak={streak} />

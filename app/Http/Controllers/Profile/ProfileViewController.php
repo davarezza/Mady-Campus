@@ -14,6 +14,7 @@ use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 
+/** Halaman profil milik sendiri (hanya lihat). */
 class ProfileViewController extends Controller
 {
     public function __invoke(Request $request, StudyClock $clock, StudyDays $studyDays): Response
@@ -35,6 +36,8 @@ class ProfileViewController extends Controller
                 'skills' => $user->skills->map->only(['id', 'name'])->values(),
                 'courses' => $user->courses->map->only(['id', 'name'])->values(),
             ],
+            'justSaved' => (bool) $request->session()->get('profile_saved'),
+            // jumlah orang berbeda yang pernah match, bukan jumlah pencarian
             'matchCount' => StudyMatch::whereHas('matchRequest', fn (Builder $query) => $query->where('user_id', $user->id))
                 ->distinct()
                 ->count('matched_user_id'),

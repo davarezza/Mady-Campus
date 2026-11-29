@@ -1,0 +1,28 @@
+export const profileEditText = {
+    en: {
+        title: 'Edit profile', heading: ['Edit', 'Profile'], close: 'Close', discard: 'Discard your unsaved changes?',
+        pickAvatar: 'Pick avatar', displayName: 'Display name', username: 'Username',
+        usernameRule: 'Can only be changed once every 30 days.',
+        usernameLocked: (date) => `You can change your username again on ${date}.`,
+        availability: { short: 'At least 3 characters.', checking: 'Checking…', available: 'Available ✓', taken: 'Already taken.', unknown: 'Could not check. It will be checked when you save.' },
+        major: 'Major', majorPlaceholder: 'Search your major', semester: 'Semester',
+        learningStyle: 'Learning style · select multiple', mbti: 'MBTI · optional', mbtiNone: 'Not set',
+        skills: 'Skills you bring', addSkill: 'Add your own skill', add: 'Add',
+        courses: 'Course topics', addCourse: 'Search or add a course', addCustom: (name) => `Add “${name}”`,
+        remove: (name) => `Remove ${name}`, noCourseSelected: 'No course selected.', noResult: 'Nothing found.',
+        save: 'Save Changes', saving: 'Saving…', fixErrors: 'Please check the highlighted fields.',
+    },
+    id: {
+        title: 'Edit profil', heading: ['Edit', 'Profil'], close: 'Tutup', discard: 'Buang perubahan yang belum disimpan?',
+        pickAvatar: 'Pilih avatar', displayName: 'Nama tampilan', username: 'Username',
+        usernameRule: 'Hanya dapat diubah satu kali setiap 30 hari.',
+        usernameLocked: (date) => `Username bisa diganti lagi pada ${date}.`,
+        availability: { short: 'Minimal 3 karakter.', checking: 'Memeriksa…', available: 'Tersedia ✓', taken: 'Sudah dipakai.', unknown: 'Gagal memeriksa. Akan dicek saat disimpan.' },
+        major: 'Jurusan', majorPlaceholder: 'Cari jurusanmu', semester: 'Semester',
+        learningStyle: 'Tipe belajar · boleh lebih dari satu', mbti: 'MBTI · opsional', mbtiNone: 'Tidak diisi',
+        skills: 'Skill yang kamu punya', addSkill: 'Tambah skill sendiri', add: 'Tambah',
+        courses: 'Mata kuliah', addCourse: 'Cari atau tambah mata kuliah', addCustom: (name) => `Tambah “${name}”`,
+        remove: (name) => `Hapus ${name}`, noCourseSelected: 'Belum ada mata kuliah dipilih.', noResult: 'Tidak ditemukan.',
+        save: 'Simpan Perubahan', saving: 'Menyimpan…', fixErrors: 'Periksa kembali isian yang ditandai.',
+    },
+};

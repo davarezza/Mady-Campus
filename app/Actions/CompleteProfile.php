@@ -2,6 +2,7 @@
 
 namespace App\Actions;
 
+use App\Actions\Concerns\MergesCustomTags;
 use App\Models\Course;
 use App\Models\Skill;
 use App\Models\User;
@@ -10,6 +11,8 @@ use Illuminate\Support\Facades\DB;
 
 class CompleteProfile
 {
+    use MergesCustomTags;
+
     public function handle(User $user, array $data): void
     {
         DB::transaction(function () use ($user, $data) {
@@ -23,15 +26,5 @@ class CompleteProfile
             $user->skills()->sync($this->mergeCustom(Skill::class, $user, $data['skill_ids'] ?? [], $data['custom_skills'] ?? []));
             $user->courses()->sync($this->mergeCustom(Course::class, $user, $data['course_ids'] ?? [], $data['custom_courses'] ?? []));
         });
-    }
-
-    /** @param class-string<Skill|Course> $model */
-    private function mergeCustom(string $model, User $user, array $ids, array $names): array
-    {
-        foreach ($names as $name) {
-            $ids[] = $model::firstOrCreate(['name' => $name], ['created_by' => $user->id])->id;
-        }
-
-        return array_values(array_unique($ids));
     }
 }

@@ -8,7 +8,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
-/** Semua aksi hanya mengubah sesi pengguna yang sedang login. */
+/** Semua aksi hanya menyentuh sesi atau akun pengguna yang sedang login. */
 class DevToolsController extends Controller
 {
     public function time(Request $request, StudyClock $clock): RedirectResponse
@@ -49,6 +49,14 @@ class DevToolsController extends Controller
             ...$request->session()->get($key, []),
             $clock->today(),
         ])));
+
+        return back();
+    }
+
+    /** Membuka jeda 30 hari supaya ganti username bisa diuji berulang. Mengubah data akun sendiri. */
+    public function unlockUsername(Request $request): RedirectResponse
+    {
+        $request->user()->forceFill(['username_changed_at' => null])->save();
 
         return back();
     }
