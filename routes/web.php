@@ -4,6 +4,9 @@ use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MatchController;
 use App\Http\Controllers\NearbyController;
+use App\Http\Controllers\Profile\FeedbackController;
+use App\Http\Controllers\Profile\ProfileViewController;
+use App\Http\Controllers\Profile\SettingsController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Middleware\EnsureProfileCompleted;
 use Illuminate\Support\Facades\Route;
@@ -37,7 +40,11 @@ Route::middleware('auth')->group(function () {
             Route::delete('/{matchRequest}', 'destroy')->name('destroy');
         });
 
-        foreach (['search', 'chat', 'news', 'profile'] as $page) {
+        Route::get('/profile', ProfileViewController::class)->name('profile');
+        Route::patch('/profile/settings', SettingsController::class)->middleware('throttle:30,1')->name('profile.settings');
+        Route::post('/feedback', FeedbackController::class)->middleware('throttle:5,1')->name('feedback.store');
+
+        foreach (['search', 'chat', 'news'] as $page) {
             Route::get("/{$page}", fn () => Inertia::render('ComingSoon', ['page' => $page]))->name($page);
         }
     });

@@ -15,6 +15,8 @@ class UserPrivacySetting extends Model
         'user_id',
         'share_location',
         'share_calendar',
+        'streak_reminders',
+        'friend_nudges',
     ];
 
     protected function casts(): array
@@ -22,6 +24,8 @@ class UserPrivacySetting extends Model
         return [
             'share_location' => 'boolean',
             'share_calendar' => 'boolean',
+            'streak_reminders' => 'boolean',
+            'friend_nudges' => 'boolean',
         ];
     }
 

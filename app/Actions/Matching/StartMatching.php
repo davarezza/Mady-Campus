@@ -8,6 +8,7 @@ use App\Models\UserPrivacySetting;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class StartMatching
 {
@@ -23,7 +24,7 @@ class StartMatching
             $usesDistance = in_array('distance', $data['use'], true);
 
             if ($usesDistance) {
-                UserPrivacySetting::updateOrCreate(['user_id' => $user->id], ['share_location' => true]);
+                $this->allowLocationSharing($user);
             }
 
             return MatchRequest::create([
@@ -43,5 +44,19 @@ class StartMatching
                 ],
             ]);
         });
+    }
+
+    /** Pilihan "mati" dari halaman Profil dihormati; tidak boleh dinyalakan diam-diam. */
+    private function allowLocationSharing(User $user): void
+    {
+        $setting = UserPrivacySetting::firstOrNew(['user_id' => $user->id]);
+
+        if ($setting->share_location === false) {
+            throw ValidationException::withMessages([
+                'use' => 'Location sharing sedang mati. Nyalakan di Profil atau matikan filter jarak.',
+            ]);
+        }
+
+        $setting->fill(['share_location' => true])->save();
     }
 }
